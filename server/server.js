@@ -7,16 +7,17 @@ const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
+app.get("/", (req, res) => {
+  res.send("NexTask Backend Running 🚀");
+});
+
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
 
-// Routes
 app.use("/api/tasks", taskRoutes);
 
 const PORT = process.env.PORT || 5000;

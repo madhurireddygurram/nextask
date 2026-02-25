@@ -1,34 +1,31 @@
 const Task = require("../models/Task");
 
+// Get all tasks
 exports.getTasks = async (req, res) => {
-  try {
-    const tasks = await Task.find();
-    res.json(tasks);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+  const tasks = await Task.find().sort({ createdAt: -1 });
+  res.json(tasks);
 };
 
+// Create task
 exports.createTask = async (req, res) => {
-  try {
-    const task = new Task(req.body);
-    const savedTask = await task.save();
-    res.json(savedTask);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
+  const { title, description, deadline } = req.body;
+
+  const task = new Task({ title, description, deadline });
+  await task.save();
+
+  res.json(task);
 };
 
+// Delete task
 exports.deleteTask = async (req, res) => {
   await Task.findByIdAndDelete(req.params.id);
-  res.json({ message: "Task deleted" });
+  res.json({ message: "Deleted" });
 };
 
-exports.updateTask = async (req, res) => {
-  const updated = await Task.findByIdAndUpdate(
-    req.params.id,
-    req.body,
-    { new: true }
-  );
-  res.json(updated);
+// Toggle complete
+exports.toggleTask = async (req, res) => {
+  const task = await Task.findById(req.params.id);
+  task.completed = !task.completed;
+  await task.save();
+  res.json(task);
 };

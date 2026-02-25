@@ -8,64 +8,57 @@ function TaskForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const newTask = {
-      title,
-      description,
-      deadline,
-    };
+    await fetch("http://localhost:5000/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, description, deadline }),
+    });
 
-    try {
-      const response = await fetch("http://localhost:5000/api/tasks", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newTask),
-      });
+    setTitle("");
+    setDescription("");
+    setDeadline("");
 
-      const data = await response.json();
-      console.log(data);
-
-      window.location.reload();
-
-      setTitle("");
-      setDescription("");
-      setDeadline("");
-
-    } catch (error) {
-      console.log(error);
-    }
+    window.location.reload();
   };
 
   return (
-    <div style={{ marginTop: "20px" }}>
-      <h2>Add New Task</h2>
+    <div className="bg-white p-8 rounded-2xl shadow-lg mb-10 border border-blue-100">
+      <h2 className="text-2xl font-semibold text-[#1e40af] mb-6">
+        Add New Task
+      </h2>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="space-y-5">
         <input
           type="text"
-          placeholder="Title"
+          placeholder="Task Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          required
+          className="w-full p-3 border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
-        <br /><br />
 
-        <input
-          type="text"
-          placeholder="Description"
+        <textarea
+          placeholder="Task Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
+          required
+          className="w-full p-3 border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
-        <br /><br />
 
         <input
           type="date"
           value={deadline}
           onChange={(e) => setDeadline(e.target.value)}
+          required
+          className="w-full p-3 border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
-        <br /><br />
 
-        <button type="submit">Add Task</button>
+        <button
+          type="submit"
+          className="w-full bg-[#4f8cff] hover:bg-[#2563eb] text-white py-3 rounded-lg font-medium transition duration-300"
+        >
+          Add Task
+        </button>
       </form>
     </div>
   );
